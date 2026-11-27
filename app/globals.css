@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* Class-based variants: the theme is controlled by <html class="dark|light">. */
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
+
+/*
+ * Design tokens.
+ * Change the accent in two places only: --accent and --accent-ink.
+ */
+:root {
+  color-scheme: dark;
+
+  --bg: #0b0f10;
+  --surface: #111719;
+  --surface-2: #151d1f;
+  --border: #243032;
+  --text: #e7edec;
+  --muted: #9ba9a8;
+
+  --accent: #2dd4bf;
+  --accent-ink: #06201d;
+}
+
+.light {
+  color-scheme: light;
+
+  --bg: #f7f9f9;
+  --surface: #ffffff;
+  --surface-2: #f1f5f4;
+  --border: #dce4e3;
+  --text: #101817;
+  --muted: #55635f;
+
+  --accent: #0f766e;
+  --accent-ink: #ffffff;
+}
+
+/* Expose the tokens as Tailwind utilities: bg-bg, text-fg, border-line, … */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Tiny dotted grid used by the hero and the project card artwork. */
+.bg-dots {
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: cursor-blink 1.1s step-end infinite;
+}
+
+/*
+ * Respect the operating system's reduced-motion setting.
+ * Framer Motion is also told about it in Reveal/TypingText.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
