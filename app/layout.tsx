@@ -5,6 +5,7 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { site } from "@/data/site";
 import Providers from "@/components/Providers";
+import Companion from "@/components/Companion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -79,7 +80,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="paper flex min-h-screen flex-col">
         <a
           href="#main"
-          className="sr-only rounded-md bg-accent px-4 py-2 font-medium text-accent-fg focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]"
+          className="bg-accent text-accent-fg sr-only rounded-md px-4 py-2 font-medium focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]"
         >
           Skip to content
         </a>
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Footer />
+          <Companion />
         </Providers>
       </body>
     </html>
