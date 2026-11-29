@@ -27,7 +27,7 @@ export const site = {
 
   // Put a photo at public/images/profile.jpg and set this to "/images/profile.jpg".
   // Leave empty to show the monogram card instead.
-  photo: "",
+  photo: "/images/profile.jpg",
 
   resume: "/CV.pdf",
 

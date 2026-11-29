@@ -6,19 +6,6 @@ import ApiConsole from "./ApiConsole";
 import { FacebookIcon, GitHubIcon, LinkedInIcon } from "./Icons";
 import { site, withBase } from "@/data/site";
 
-const ticker = [
-  { name: "Node.js", learning: true },
-  { name: "Express.js", learning: true },
-  { name: "PostgreSQL", learning: true },
-  { name: "React" },
-  { name: "Next.js" },
-  { name: "Python" },
-  { name: "Java" },
-  { name: "C#" },
-  { name: "TypeScript", learning: true },
-  { name: "Git" },
-];
-
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 18 },
   animate: { opacity: 1, y: 0 },
@@ -32,10 +19,10 @@ export default function Hero() {
         <div className="lg:col-span-7">
           <motion.div
             {...rise(0)}
-            className="flex flex-wrap items-center gap-3 font-mono text-xs text-muted"
+            className="text-muted flex flex-wrap items-center gap-3 font-mono text-xs"
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1">
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
+            <span className="border-line bg-surface inline-flex items-center gap-2 rounded-full border px-3 py-1">
+              <span aria-hidden className="bg-accent h-1.5 w-1.5 rounded-full" />
               {site.status.toLowerCase()}
             </span>
             <span>{site.location}</span>
@@ -55,14 +42,17 @@ export default function Hero() {
 
           <motion.p
             {...rise(0.16)}
-            className="display mt-6 max-w-xl text-2xl text-muted sm:text-3xl"
+            className="display text-muted mt-6 max-w-xl text-2xl sm:text-3xl"
             style={{ lineHeight: 1.15 }}
           >
             <span className="source-only text-accent">{"// "}</span>
             {site.tagline}
           </motion.p>
 
-          <motion.p {...rise(0.22)} className="mt-5 max-w-lg text-base leading-relaxed text-muted">
+          <motion.p
+            {...rise(0.22)}
+            className="text-muted mt-5 max-w-lg text-base leading-relaxed"
+          >
             {site.roleLine}. Currently looking for a{" "}
             <span className="text-fg">{site.seeking.toLowerCase()}</span>.
           </motion.p>
@@ -70,14 +60,14 @@ export default function Hero() {
           <motion.div {...rise(0.3)} className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
+              className="bg-accent text-accent-fg inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-opacity hover:opacity-90"
             >
               See the work <ArrowDown size={16} aria-hidden />
             </a>
             <a
               href={withBase(site.resume)}
               download
-              className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-sm font-medium transition-colors hover:border-accent"
+              className="border-line hover:border-accent inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-medium transition-colors"
             >
               Download CV <Download size={16} aria-hidden />
             </a>
@@ -110,7 +100,7 @@ export default function Hero() {
                     aria-label={l.label}
                     target={l.href.startsWith("http") ? "_blank" : undefined}
                     rel="noopener noreferrer"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-accent hover:text-fg"
+                    className="border-line text-muted hover:border-accent hover:text-fg inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors"
                   >
                     {l.icon}
                   </a>
@@ -122,29 +112,10 @@ export default function Hero() {
 
         <motion.div {...rise(0.25)} className="lg:col-span-5">
           <ApiConsole />
-          <p className="mt-3 text-center font-mono text-xs text-muted">
+          <p className="text-muted mt-3 text-center font-mono text-xs">
             ↑ click the tabs, it answers
           </p>
         </motion.div>
-      </div>
-
-      {/* ticker band */}
-      <div aria-hidden className="ticker overflow-hidden border-y border-line bg-surface/60 py-3">
-        <div className="ticker-track flex w-max gap-10 font-mono text-sm whitespace-nowrap">
-          {[0, 1].map((copy) => (
-            <ul key={copy} className="flex shrink-0 gap-10">
-              {ticker.map((t) => (
-                <li key={t.name} className="flex items-center gap-10">
-                  <span className="text-fg">
-                    {t.name}
-                    {t.learning && <span className="ml-2 text-xs text-accent">(learning)</span>}
-                  </span>
-                  <span className="text-accent">✦</span>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
       </div>
     </section>
   );

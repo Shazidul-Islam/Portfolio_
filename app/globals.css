@@ -131,19 +131,6 @@ body {
   animation: blink 1s steps(1) infinite;
 }
 
-/* Ticker band under the hero */
-@keyframes ticker {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.ticker-track {
-  animation: ticker 38s linear infinite;
-}
-.ticker:hover .ticker-track {
-  animation-play-state: paused;
-}
-
 /* The page <-> source flip: a circular wipe from the toggle button. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -152,8 +139,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .caret,
-  .ticker-track {
+  .caret {
     animation: none;
   }
 }
