@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowDown, Download, Mail } from "lucide-react";
 import ApiConsole from "./ApiConsole";
+import Mascot from "./Mascot";
 import { FacebookIcon, GitHubIcon, LinkedInIcon } from "./Icons";
 import { site, withBase } from "@/data/site";
 
@@ -110,8 +111,11 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        <motion.div {...rise(0.25)} className="lg:col-span-5">
-          <ApiConsole />
+        <motion.div {...rise(0.25)} className="relative mt-28 lg:col-span-5 lg:mt-0">
+          <Mascot />
+          <div className="relative z-10">
+            <ApiConsole />
+          </div>
           <p className="text-muted mt-3 text-center font-mono text-xs">
             ↑ click the tabs, it answers
           </p>
