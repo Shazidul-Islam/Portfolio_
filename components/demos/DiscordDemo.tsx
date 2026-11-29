@@ -68,37 +68,44 @@ export default function DiscordDemo() {
       title="simulate the bot"
       note="A simulation of what the bot does. The message wording here is illustrative, not copied from the real bot."
     >
-      <div className="overflow-hidden rounded-lg border border-line bg-surface">
-        <div className="border-b border-line px-3 py-2 font-mono text-xs text-muted"># general</div>
-        <div className="h-52 space-y-3 overflow-y-auto px-3 py-3 text-sm" aria-live="polite">
+      <div className="border-line bg-surface overflow-hidden rounded-lg border">
+        <div className="border-line text-muted border-b px-3 py-2 font-mono text-xs">
+          # general
+        </div>
+        <div
+          className="h-52 space-y-3 overflow-y-auto px-3 py-3 text-sm"
+          aria-live="polite"
+        >
           {msgs.length === 0 && !typing && (
-            <p className="pt-16 text-center font-mono text-xs text-muted">
+            <p className="text-muted pt-16 text-center font-mono text-xs">
               quiet server. press a button ↓
             </p>
           )}
           {msgs.map((m) =>
             m.kind === "join" ? (
-              <p key={m.id} className="font-mono text-xs text-muted">
+              <p key={m.id} className="text-muted font-mono text-xs">
                 <span className="text-accent">→</span> {m.text}
               </p>
             ) : (
               <div key={m.id} className="flex gap-3">
                 <span
                   aria-hidden
-                  className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent font-mono text-xs font-bold text-accent-fg"
+                  className="bg-accent text-accent-fg mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold"
                 >
                   B
                 </span>
                 <div>
                   <p className="text-xs">
                     <span className="font-semibold">WelcomeBot</span>{" "}
-                    <span className="rounded bg-accent px-1 py-px font-mono text-[10px] text-accent-fg">
+                    <span className="bg-accent text-accent-fg rounded px-1 py-px font-mono text-[10px]">
                       BOT
                     </span>
                   </p>
                   <p
                     className={
-                      m.kind === "reminder" ? "mt-0.5 rounded bg-accent/15 px-1.5 py-0.5" : "mt-0.5"
+                      m.kind === "reminder"
+                        ? "bg-accent/15 mt-0.5 rounded px-1.5 py-0.5"
+                        : "mt-0.5"
                     }
                   >
                     {m.text}
@@ -107,7 +114,9 @@ export default function DiscordDemo() {
               </div>
             ),
           )}
-          {typing && <p className="font-mono text-xs text-muted">WelcomeBot is typing…</p>}
+          {typing && (
+            <p className="text-muted font-mono text-xs">WelcomeBot is typing…</p>
+          )}
         </div>
       </div>
 
@@ -115,14 +124,14 @@ export default function DiscordDemo() {
         <button
           type="button"
           onClick={join}
-          className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-medium text-accent-fg hover:opacity-90"
+          className="bg-accent text-accent-fg inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium hover:opacity-90"
         >
           <UserPlus size={14} aria-hidden /> A member joins
         </button>
         <button
           type="button"
           onClick={remind}
-          className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-xs font-medium hover:border-accent"
+          className="border-line hover:border-accent inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium"
         >
           <Clock size={14} aria-hidden /> Reminder time arrives
         </button>
@@ -130,7 +139,7 @@ export default function DiscordDemo() {
           type="button"
           onClick={reset}
           aria-label="Reset the demo"
-          className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs text-muted hover:text-fg"
+          className="text-muted hover:text-fg inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs"
         >
           <RotateCcw size={14} aria-hidden /> reset
         </button>

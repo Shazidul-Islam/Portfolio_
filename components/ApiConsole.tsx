@@ -116,13 +116,13 @@ export default function ApiConsole() {
   const text = pretty(endpoints[active].body);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_1px_0_var(--line),0_24px_60px_-30px_color-mix(in_srgb,var(--fg)_40%,transparent)]">
+    <div className="border-line bg-surface overflow-hidden rounded-2xl border shadow-[0_1px_0_var(--line),0_24px_60px_-30px_color-mix(in_srgb,var(--fg)_40%,transparent)]">
       {/* window chrome */}
-      <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-        <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-accent" />
-        <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-line" />
-        <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-line" />
-        <p className="ml-2 truncate font-mono text-xs text-muted">
+      <div className="border-line flex items-center gap-2 border-b px-4 py-3">
+        <span aria-hidden className="bg-accent h-2.5 w-2.5 rounded-full" />
+        <span aria-hidden className="bg-line h-2.5 w-2.5 rounded-full" />
+        <span aria-hidden className="bg-line h-2.5 w-2.5 rounded-full" />
+        <p className="text-muted ml-2 truncate font-mono text-xs">
           <span className="text-accent">GET</span> /dipon{endpoints[active].path}
         </p>
       </div>
@@ -131,7 +131,7 @@ export default function ApiConsole() {
       <div
         role="group"
         aria-label="API endpoints"
-        className="flex gap-1 overflow-x-auto border-b border-line px-2 py-2"
+        className="border-line flex gap-1 overflow-x-auto border-b px-2 py-2"
       >
         {endpoints.map((e, i) => (
           <button
@@ -150,7 +150,7 @@ export default function ApiConsole() {
 
       {/* response */}
       <div className="px-4 py-4 font-mono text-[13px] leading-relaxed">
-        <p className="mb-3 text-xs text-muted">
+        <p className="text-muted mb-3 text-xs">
           <span className="text-accent">200 OK</span> · application/json
         </p>
         <div

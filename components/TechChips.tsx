@@ -11,7 +11,7 @@ export default function TechChips({
       {items.map((t) => (
         <li
           key={t}
-          className="rounded-md border border-line bg-bg px-2 py-1 font-mono text-xs text-muted"
+          className="border-line bg-bg text-muted rounded-md border px-2 py-1 font-mono text-xs"
         >
           {t}
         </li>

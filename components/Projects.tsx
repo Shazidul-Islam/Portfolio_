@@ -16,7 +16,7 @@ export default function Projects() {
   const p = projects.find((x) => x.slug === slug) ?? projects[0];
 
   return (
-    <section id="projects" className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8">
+    <section id="projects" className="mx-auto max-w-[1500px] px-5 py-20 sm:px-8 lg:px-14">
       <SectionHeading
         index="02"
         label="projects"
@@ -36,25 +36,31 @@ export default function Projects() {
                     type="button"
                     aria-current={on ? "true" : undefined}
                     onClick={() => setSlug(x.slug)}
-                    className={`group flex w-64 items-start gap-3 rounded-xl border px-4 py-3 text-left transition-colors lg:w-full lg:rounded-none lg:border-0 lg:border-t lg:border-line lg:px-2 lg:py-4 ${
+                    className={`group lg:border-line flex w-64 items-start gap-3 rounded-xl border px-4 py-3 text-left transition-colors lg:w-full lg:rounded-none lg:border-0 lg:border-t lg:px-2 lg:py-4 ${
                       on
                         ? "border-accent bg-surface lg:bg-transparent"
                         : "border-line lg:border-line"
                     }`}
                   >
-                    <span className={`pt-1 font-mono text-xs ${on ? "text-accent" : "text-muted"}`}>
+                    <span
+                      className={`pt-1 font-mono text-xs ${on ? "text-accent" : "text-muted"}`}
+                    >
                       0{i + 1}
                     </span>
                     <span className="min-w-0">
                       <span className="flex items-center gap-2">
                         <span
                           className={`rounded px-1.5 py-px font-mono text-[10px] ${
-                            on ? "bg-accent text-accent-fg" : "border border-line text-muted"
+                            on
+                              ? "bg-accent text-accent-fg"
+                              : "border-line text-muted border"
                           }`}
                         >
                           {x.method}
                         </span>
-                        <span className="truncate font-mono text-[11px] text-muted">{x.kind}</span>
+                        <span className="text-muted truncate font-mono text-[11px]">
+                          {x.kind}
+                        </span>
                       </span>
                       <span
                         className={`display mt-1.5 block text-2xl transition-transform lg:text-3xl ${
@@ -69,7 +75,7 @@ export default function Projects() {
                 </li>
               );
             })}
-            <li aria-hidden className="hidden border-t border-line lg:block" />
+            <li aria-hidden className="border-line hidden border-t lg:block" />
           </ul>
         </nav>
 
@@ -82,16 +88,18 @@ export default function Projects() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25 }}
-              className="rounded-2xl border border-line bg-surface p-5 sm:p-7"
+              className="border-line bg-surface rounded-2xl border p-5 sm:p-7"
             >
-              <p className="font-mono text-xs text-muted">
+              <p className="text-muted font-mono text-xs">
                 <span className="text-accent">GET</span> /projects/{p.slug}
-                <span className="ml-3 text-accent">200 OK</span>
+                <span className="text-accent ml-3">200 OK</span>
               </p>
               <h3 className="display mt-4 text-4xl sm:text-5xl" style={{ lineHeight: 1 }}>
                 {p.title}
               </h3>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">{p.summary}</p>
+              <p className="text-muted mt-4 max-w-2xl text-base leading-relaxed">
+                {p.summary}
+              </p>
               <TechChips items={p.tech} className="mt-4" />
 
               <div className="mt-5 flex flex-wrap gap-3 text-sm">
@@ -100,7 +108,7 @@ export default function Projects() {
                     href={p.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 font-medium text-accent-fg hover:opacity-90"
+                    className="bg-accent text-accent-fg inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-medium hover:opacity-90"
                   >
                     Live site <ArrowUpRight size={14} aria-hidden />
                   </a>
@@ -110,14 +118,14 @@ export default function Projects() {
                     href={p.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 hover:border-accent"
+                    className="border-line hover:border-accent inline-flex items-center gap-2 rounded-full border px-4 py-2"
                   >
                     <GitHubIcon className="h-4 w-4" /> Source
                   </a>
                 )}
                 <Link
                   href={`/projects/${p.slug}/`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 hover:border-accent"
+                  className="border-line hover:border-accent inline-flex items-center gap-1.5 rounded-full border px-4 py-2"
                 >
                   Case study <ArrowUpRight size={14} aria-hidden />
                 </Link>

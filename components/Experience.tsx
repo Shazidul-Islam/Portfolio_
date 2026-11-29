@@ -16,32 +16,35 @@ function Ledger({
 }) {
   return (
     <div>
-      <h3 className="mb-2 font-mono text-xs text-accent">{label}</h3>
-      <ul className="border-b border-line">
+      <h3 className="text-accent mb-2 font-mono text-xs">{label}</h3>
+      <ul className="border-line border-b">
         {items.map((item, i) => (
-          <li key={item.title + item.org} className="border-t border-line">
+          <li key={item.title + item.org} className="border-line border-t">
             <details className="group" open={openFirst && i === 0}>
               <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-start gap-x-4 gap-y-1 py-5 sm:grid-cols-[9rem_1fr_auto] [&::-webkit-details-marker]:hidden">
-                <span className="col-span-2 font-mono text-xs text-muted sm:col-span-1 sm:pt-2">
+                <span className="text-muted col-span-2 font-mono text-xs sm:col-span-1 sm:pt-2">
                   {item.period ?? "—"}
                 </span>
                 <span>
-                  <span className="display block text-2xl sm:text-3xl" style={{ lineHeight: 1.1 }}>
+                  <span
+                    className="display block text-2xl sm:text-3xl"
+                    style={{ lineHeight: 1.1 }}
+                  >
                     {item.title}
                   </span>
-                  <span className="mt-1 block text-sm text-muted">{item.org}</span>
+                  <span className="text-muted mt-1 block text-sm">{item.org}</span>
                 </span>
                 <Plus
                   size={20}
                   aria-hidden
-                  className="mt-1 text-accent transition-transform group-open:rotate-45"
+                  className="text-accent mt-1 transition-transform group-open:rotate-45"
                 />
               </summary>
               {item.points && (
-                <ul className="mb-5 space-y-2 pl-0 text-sm leading-relaxed text-muted sm:pl-[9rem]">
+                <ul className="text-muted mb-5 space-y-2 pl-0 text-sm leading-relaxed sm:pl-[9rem]">
                   {item.points.map((p) => (
                     <li key={p} className="flex gap-3">
-                      <span aria-hidden className="mt-2 h-1 w-3 shrink-0 bg-accent" />
+                      <span aria-hidden className="bg-accent mt-2 h-1 w-3 shrink-0" />
                       {p}
                     </li>
                   ))}
@@ -57,7 +60,10 @@ function Ledger({
 
 export default function Experience() {
   return (
-    <section id="experience" className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8">
+    <section
+      id="experience"
+      className="mx-auto max-w-[1500px] px-5 py-20 sm:px-8 lg:px-14"
+    >
       <SectionHeading
         index="04"
         label="experience"

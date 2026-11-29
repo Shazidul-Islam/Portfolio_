@@ -52,18 +52,18 @@ export default function DockerDemo() {
           return (
             <li
               key={s.who}
-              className={`rounded-lg border border-line bg-surface px-3 py-2.5 ${
-                i === step ? "ring-1 ring-accent" : ""
+              className={`border-line bg-surface rounded-lg border px-3 py-2.5 ${
+                i === step ? "ring-accent ring-1" : ""
               }`}
             >
-              <p className="flex items-center gap-2 font-mono text-[11px] text-muted">
+              <p className="text-muted flex items-center gap-2 font-mono text-[11px]">
                 <span className="text-accent">0{i + 1}</span> {s.who}
               </p>
               <p className="mt-1 text-sm font-medium">{s.title}</p>
               <p
                 className={`mt-1 text-sm ${
                   s.tone === "code"
-                    ? "rounded bg-bg px-2 py-1 font-mono text-code-str"
+                    ? "bg-bg text-code-str rounded px-2 py-1 font-mono"
                     : "text-muted"
                 } ${s.tone === "bad" ? "text-fg" : ""}`}
               >
@@ -79,7 +79,7 @@ export default function DockerDemo() {
           <button
             type="button"
             onClick={() => setStep((s) => s + 1)}
-            className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-medium text-accent-fg hover:opacity-90"
+            className="bg-accent text-accent-fg inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium hover:opacity-90"
           >
             Next step <ArrowRight size={14} aria-hidden />
           </button>
@@ -87,17 +87,17 @@ export default function DockerDemo() {
           <button
             type="button"
             onClick={() => setStep(0)}
-            className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-xs font-medium hover:border-accent"
+            className="border-line hover:border-accent inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium"
           >
             <RotateCcw size={14} aria-hidden /> Replay
           </button>
         )}
       </div>
 
-      <dl className="mt-5 grid grid-cols-3 gap-2 border-t border-line pt-4">
+      <dl className="border-line mt-5 grid grid-cols-3 gap-2 border-t pt-4">
         {stats.map((s) => (
           <div key={s.label}>
-            <dt className="text-xs text-muted">{s.label}</dt>
+            <dt className="text-muted text-xs">{s.label}</dt>
             <dd className="display mt-1 text-3xl">{s.n}</dd>
           </div>
         ))}

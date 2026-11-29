@@ -17,11 +17,11 @@ export default function ViewToggle() {
         const r = e.currentTarget.getBoundingClientRect();
         flipView({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
       }}
-      className="group relative inline-flex h-9 items-center rounded-full border border-line bg-surface p-0.5 font-mono text-xs transition-colors hover:border-accent"
+      className="group border-line bg-surface hover:border-accent relative inline-flex h-9 items-center rounded-full border p-0.5 font-mono text-xs transition-colors"
     >
       <span
         aria-hidden
-        className={`absolute top-0.5 bottom-0.5 w-[calc(50%-2px)] rounded-full bg-accent transition-all duration-300 ${
+        className={`bg-accent absolute top-0.5 bottom-0.5 w-[calc(50%-2px)] rounded-full transition-all duration-300 ${
           isSource ? "left-[calc(50%)]" : "left-0.5"
         }`}
       />

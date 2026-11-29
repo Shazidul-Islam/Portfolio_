@@ -6,5 +6,8 @@ export const dynamic = "force-static"; // needed for static export
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url.replace(/\/$/, "");
-  return [{ url: `${base}/` }, ...projects.map((p) => ({ url: `${base}/projects/${p.slug}/` }))];
+  return [
+    { url: `${base}/` },
+    ...projects.map((p) => ({ url: `${base}/projects/${p.slug}/` })),
+  ];
 }

@@ -36,27 +36,30 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8">
+    <section id="contact" className="mx-auto max-w-[1500px] px-5 py-20 sm:px-8 lg:px-14">
       <SectionHeading index="05" label="contact" title="Say hello" />
 
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-6">
-          <p className="display text-3xl text-muted sm:text-4xl" style={{ lineHeight: 1.15 }}>
-            Looking for a <em>{site.seeking.toLowerCase()}</em>. If you have a role, a project idea,
-            or just want to say hi, my inbox is open.
+          <p
+            className="display text-muted text-3xl sm:text-4xl"
+            style={{ lineHeight: 1.15 }}
+          >
+            Looking for a <em>{site.seeking.toLowerCase()}</em>. If you have a role, a
+            project idea, or just want to say hi, my inbox is open.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={`mailto:${site.email}`}
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-fg hover:opacity-90"
+              className="bg-accent text-accent-fg inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium hover:opacity-90"
             >
               <Mail size={16} aria-hidden /> {site.email}
             </a>
             <button
               type="button"
               onClick={copyEmail}
-              className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium hover:border-accent"
+              className="border-line hover:border-accent inline-flex items-center gap-2 rounded-full border px-5 py-3 text-sm font-medium"
             >
               {copied ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
               <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
@@ -87,7 +90,7 @@ export default function Contact() {
                   aria-label={l.label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted hover:border-accent hover:text-fg"
+                  className="border-line text-muted hover:border-accent hover:text-fg inline-flex h-10 w-10 items-center justify-center rounded-full border"
                 >
                   {l.icon}
                 </a>
@@ -99,9 +102,9 @@ export default function Contact() {
         <Reveal delay={0.1} className="lg:col-span-6">
           <form
             onSubmit={onSubmit}
-            className="rounded-2xl border border-line bg-surface p-5 sm:p-7"
+            className="border-line bg-surface rounded-2xl border p-5 sm:p-7"
           >
-            <p className="font-mono text-xs text-muted">
+            <p className="text-muted font-mono text-xs">
               <span className="text-accent">POST</span> /hello
             </p>
             <label className="mt-5 block text-sm">
@@ -137,11 +140,11 @@ export default function Contact() {
             </label>
             <button
               type="submit"
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-fg hover:opacity-90"
+              className="bg-accent text-accent-fg mt-5 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium hover:opacity-90"
             >
               Send <Mail size={16} aria-hidden />
             </button>
-            <p className="mt-3 font-mono text-[11px] text-muted">
+            <p className="text-muted mt-3 font-mono text-[11px]">
               Opens your email app with this message filled in. Nothing is stored.
             </p>
           </form>

@@ -9,15 +9,15 @@ export default function DemoFrame({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-dashed border-line bg-bg/60 p-4 sm:p-5">
+    <div className="border-line bg-bg/60 rounded-xl border border-dashed p-4 sm:p-5">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <p className="font-mono text-xs text-accent">▶ {title}</p>
-        <span className="rounded-full border border-line px-2 py-0.5 font-mono text-[10px] tracking-wide text-muted uppercase">
+        <p className="text-accent font-mono text-xs">▶ {title}</p>
+        <span className="border-line text-muted rounded-full border px-2 py-0.5 font-mono text-[10px] tracking-wide uppercase">
           try it
         </span>
       </div>
       {children}
-      <p className="mt-4 font-mono text-[11px] leading-relaxed text-muted">{note}</p>
+      <p className="text-muted mt-4 font-mono text-[11px] leading-relaxed">{note}</p>
     </div>
   );
 }

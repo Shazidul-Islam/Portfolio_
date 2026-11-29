@@ -14,7 +14,7 @@ export default function SectionHeading({
 }) {
   return (
     <Reveal className="mb-10 max-w-3xl">
-      <p className="font-mono text-sm text-accent">
+      <p className="text-accent font-mono text-sm">
         <span className="page-only">
           {index} / {label}
         </span>
@@ -26,7 +26,9 @@ export default function SectionHeading({
       <h2 className="display mt-3 text-5xl sm:text-6xl" style={{ lineHeight: 1 }}>
         {title}
       </h2>
-      {intro && <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">{intro}</p>}
+      {intro && (
+        <p className="text-muted mt-4 max-w-xl text-base leading-relaxed">{intro}</p>
+      )}
     </Reveal>
   );
 }

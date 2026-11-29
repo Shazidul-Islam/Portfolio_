@@ -66,19 +66,23 @@ export default function Navbar() {
   return (
     <header
       className={`sticky top-0 z-50 border-b backdrop-blur transition-colors ${
-        scrolled || open ? "border-line bg-bg/85" : "border-transparent bg-bg/40"
+        scrolled || open ? "border-line bg-bg/85" : "bg-bg/40 border-transparent"
       }`}
     >
       <nav
         aria-label="Main"
-        className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 sm:px-8"
+        className="mx-auto flex h-16 max-w-[1500px] items-center justify-between px-5 sm:px-8 lg:px-14"
       >
-        <Link href="/" className="flex items-baseline gap-2" aria-label={`${site.name}, home`}>
+        <Link
+          href="/"
+          className="flex items-baseline gap-2"
+          aria-label={`${site.name}, home`}
+        >
           <span className="display text-2xl">
             {site.initials[0]}
             <em>{site.initials[1]}</em>
           </span>
-          <span className="hidden font-mono text-xs text-muted sm:inline">
+          <span className="text-muted hidden font-mono text-xs sm:inline">
             <span className="page-only">/ portfolio</span>
             <span className="source-only">~/{site.shortName.toLowerCase()}</span>
           </span>
@@ -90,11 +94,11 @@ export default function Navbar() {
               <Link
                 href={`/#${l.id}`}
                 aria-current={active === l.id ? "location" : undefined}
-                className={`rounded-md px-3 py-2 text-sm transition-colors hover:text-fg ${
+                className={`hover:text-fg rounded-md px-3 py-2 text-sm transition-colors ${
                   active === l.id ? "text-fg" : "text-muted"
                 }`}
               >
-                {active === l.id && <span className="mr-1 font-mono text-accent">/</span>}
+                {active === l.id && <span className="text-accent mr-1 font-mono">/</span>}
                 {l.label}
               </Link>
             </li>
@@ -110,7 +114,7 @@ export default function Navbar() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-muted md:hidden"
+            className="border-line text-muted inline-flex h-9 w-9 items-center justify-center rounded-lg border md:hidden"
           >
             {open ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
           </button>
@@ -126,15 +130,15 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden border-t border-line md:hidden"
+            className="border-line overflow-hidden border-t md:hidden"
           >
-            <ul className="mx-auto flex max-w-[1200px] flex-col px-5 py-3 sm:px-8">
+            <ul className="mx-auto flex max-w-[1500px] flex-col px-5 py-3 sm:px-8 lg:px-14">
               {links.map((l) => (
                 <li key={l.id}>
                   <Link
                     href={`/#${l.id}`}
                     onClick={() => setOpen(false)}
-                    className="block rounded-md py-3 text-base text-muted hover:text-fg"
+                    className="text-muted hover:text-fg block rounded-md py-3 text-base"
                   >
                     {l.label}
                   </Link>

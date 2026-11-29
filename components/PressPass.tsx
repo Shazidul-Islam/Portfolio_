@@ -4,7 +4,7 @@ import { site, withBase } from "@/data/site";
 /** The "press pass" card: portrait, name and quick facts. In the source view it reads "dev.pass". */
 export default function PressPass() {
   return (
-    <figure className="border-fg bg-surface mx-auto max-w-sm rotate-[1.2deg] overflow-hidden rounded-2xl border-2 shadow-[8px_8px_0_var(--fg)] transition-transform hover:rotate-0 lg:max-w-none">
+    <figure className="border-fg bg-surface mx-auto max-w-sm rotate-[1.2deg] overflow-hidden rounded-2xl border-2 shadow-[8px_8px_0_var(--fg)] transition-transform hover:rotate-0 lg:ml-auto lg:max-w-[460px]">
       <div className="border-fg flex items-center justify-between border-b-2 px-4 py-2 font-mono text-[11px] tracking-widest uppercase">
         <span>
           <span className="page-only">Press pass</span>

@@ -61,7 +61,7 @@ export default function ServiceDemo() {
           return (
             <li
               key={name}
-              className="flex items-center justify-between gap-3 rounded-lg border border-line bg-surface px-3 py-2.5"
+              className="border-line bg-surface flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5"
             >
               <span className="text-sm">{name}</span>
               <button
@@ -71,7 +71,7 @@ export default function ServiceDemo() {
                 className={`inline-flex min-w-28 items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${
                   st === "accepted"
                     ? "bg-accent text-accent-fg"
-                    : "border border-line enabled:hover:border-accent"
+                    : "border-line enabled:hover:border-accent border"
                 }`}
               >
                 {st === "idle" && "Request"}
