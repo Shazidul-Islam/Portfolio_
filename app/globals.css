@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 /* ---------- Two views of the same site ----------
-   "page"   = warm cream paper, serif headlines, vermilion accent
+   "page"   = cool mist paper, serif headlines, indigo accent
    "source" = dark code editor, mono headlines, green accent
    The toggle in the navbar flips <html data-view="...">. Change colors here. */
 :root,
 :root[data-view="page"] {
-  --bg: #efe9dd;
-  --surface: #f7f3ea;
-  --line: #d6cdb9;
-  --fg: #1b1a17;
-  --muted: #5f594c;
-  --accent: #c2410c;
+  --bg: #eceff6;
+  --surface: #f8f9fd;
+  --line: #d3d9e8;
+  --fg: #12162b;
+  --muted: #566080;
+  --accent: #3d4df0;
   --accent-fg: #ffffff;
-  --code-key: #9a3412;
-  --code-str: #3f6212;
-  --code-num: #1d4ed8;
+  --code-key: #3d4df0;
+  --code-str: #0f766e;
+  --code-num: #c2410c;
   --display: var(--font-serif);
   --display-weight: 400;
   --display-tracking: -0.025em;
