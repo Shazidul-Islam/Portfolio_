@@ -143,3 +143,20 @@ body {
     animation: none;
   }
 }
+
+/* hero mascot: gentle bob, and a little hop when poked */
+@keyframes mascot-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes mascot-hop {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(-16px) scale(1.02); }
+  70% { transform: translateY(0) scale(0.99); }
+  100% { transform: translateY(0); }
+}
+.mascot-float { animation: mascot-bob 4s ease-in-out infinite; }
+.mascot-hop { animation: mascot-hop 0.5s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .mascot-float, .mascot-hop { animation: none; }
+}

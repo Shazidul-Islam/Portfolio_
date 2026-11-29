@@ -1,11 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
-
-// three.js is fetched only after the page has settled, and never for visitors
-// without WebGL or who prefer reduced motion (the character is pure decoration).
-const MascotScene = dynamic(() => import("./MascotScene"), { ssr: false });
+import { withBase } from "@/data/site";
 
 const lines = [
   "Hi, I'm Dipon 👋",
@@ -14,75 +11,57 @@ const lines = [
   "Poke the tabs below ↓",
 ];
 
-/** A small 3D cartoon that peeks over the top edge of the API console. */
+/** My cartoon self, peeking over the API console. Tilts toward the cursor, bobs, answers a click. */
 export default function Mascot() {
-  const ref = useRef<HTMLDivElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
+  const body = useRef<HTMLDivElement>(null);
   const hideTimer = useRef<number | undefined>(undefined);
-  const greeted = useRef(false);
-  const [enabled, setEnabled] = useState(false);
-  const [active, setActive] = useState(false);
-  const [signal, setSignal] = useState(0);
   const [line, setLine] = useState(0);
   const [bubble, setBubble] = useState(false);
+  const [hop, setHop] = useState(0);
 
   const say = () => {
     setBubble(true);
-    setSignal((s) => s + 1);
+    setHop((h) => h + 1);
     window.clearTimeout(hideTimer.current);
     hideTimer.current = window.setTimeout(() => setBubble(false), 4200);
   };
 
-  // Decide whether to show it at all, then give the page a moment to settle first.
+  // Greet once, shortly after the page settles.
   useEffect(() => {
-    const canWebGL = (() => {
-      try {
-        const c = document.createElement("canvas");
-        return !!(c.getContext("webgl2") || c.getContext("webgl"));
-      } catch {
-        return false;
-      }
-    })();
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!canWebGL || reduce) return;
-    const id = window.setTimeout(() => setEnabled(true), 600);
-    return () => window.clearTimeout(id);
-  }, []);
-
-  // Render only while visible; wave hello the first time it appears.
-  useEffect(() => {
-    const el = ref.current;
-    if (!enabled || !el) return;
-    const io = new IntersectionObserver(([entry]) => {
-      setActive(entry.isIntersecting);
-      if (entry.isIntersecting && !greeted.current) {
-        greeted.current = true;
-        say();
-      }
-    });
-    io.observe(el);
+    const id = window.setTimeout(say, 900);
     return () => {
-      io.disconnect();
+      window.clearTimeout(id);
       window.clearTimeout(hideTimer.current);
     };
-  }, [enabled]);
+  }, []);
+
+  // Turn a few degrees toward the cursor (skipped for reduced motion).
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const onMove = (e: PointerEvent) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const el = body.current;
+        if (!el) return;
+        const x = (e.clientX / window.innerWidth) * 2 - 1;
+        const y = (e.clientY / window.innerHeight) * 2 - 1;
+        el.style.transform = `perspective(700px) rotateY(${x * 14}deg) rotateX(${-y * 7}deg)`;
+      });
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
 
   return (
     <div
-      ref={ref}
-      role="img"
-      aria-label="A small animated 3D cartoon of Dipon. Click it and it waves."
-      className="absolute -top-[160px] right-4 z-0 h-[190px] w-[190px] sm:right-8"
+      ref={wrap}
+      className="absolute right-4 bottom-full z-0 -mb-12 w-[150px] sm:right-8 sm:w-[165px]"
     >
-      {enabled && (
-        <MascotScene
-          active={active}
-          signal={signal}
-          onPoke={() => {
-            setLine((l) => (bubble ? (l + 1) % lines.length : l));
-            say();
-          }}
-        />
-      )}
       <p
         aria-hidden
         className={`border-line bg-surface absolute top-6 right-full w-max max-w-[10.5rem] rounded-xl rounded-br-none border px-3 py-2 font-mono text-xs shadow-sm transition-all duration-300 ${
@@ -93,6 +72,33 @@ export default function Mascot() {
       >
         {lines[line]}
       </p>
+      <button
+        type="button"
+        aria-label="Dipon's cartoon. Click it to hear a line."
+        onClick={() => {
+          setLine((l) => (bubble ? (l + 1) % lines.length : l));
+          say();
+        }}
+        className="mascot-float block w-full cursor-pointer"
+      >
+        {/* key restarts the hop animation on every poke */}
+        <div key={hop} className={hop > 0 ? "mascot-hop" : ""}>
+          <div
+            ref={body}
+            className="transition-transform duration-200 ease-out will-change-transform"
+          >
+            <Image
+              src={withBase("/images/mascot.webp")}
+              alt=""
+              width={324}
+              height={486}
+              priority
+              draggable={false}
+              className="h-auto w-full drop-shadow-[0_10px_14px_rgba(0,0,0,0.25)] select-none"
+            />
+          </div>
+        </div>
+      </button>
     </div>
   );
 }
