@@ -6,15 +6,40 @@ import * as THREE from "three";
 import { useView } from "@/lib/hooks";
 
 // Cartoon palette (a dark kurta, like the portrait).
-const SKIN = "#b98259";
-const HAIR = "#17130f";
-const KURTA = "#26253a";
-const BUTTON = "#ece6d6";
-const EYE = "#15110f";
-const BLUSH = "#d9795a";
+const SKIN = "#e3a57c";
+const HAIR = "#14110f";
+const KURTA = "#2a2838";
+const EYE = "#120e0c";
+const IRIS = "#5a3520";
+const BLUSH = "#e07f66";
+
+// Module-level so the react-hooks lint rule does not treat it as mutating hook output.
+function setCursor(c: string) {
+  document.body.style.cursor = c;
+}
 
 const clamp = THREE.MathUtils.clamp;
 const damp = THREE.MathUtils.damp;
+
+function Sleeve() {
+  return (
+    <>
+      <mesh position={[0, -0.3, 0]}>
+        <capsuleGeometry args={[0.125, 0.36, 8, 16]} />
+        <meshStandardMaterial color={KURTA} roughness={0.75} />
+      </mesh>
+      {/* rolled cuff */}
+      <mesh position={[0, -0.55, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.13, 0.04, 12, 28]} />
+        <meshStandardMaterial color={KURTA} roughness={0.8} />
+      </mesh>
+      <mesh position={[0, -0.7, 0]} scale={[1, 1.1, 0.9]}>
+        <sphereGeometry args={[0.115, 24, 24]} />
+        <meshStandardMaterial color={SKIN} roughness={0.7} />
+      </mesh>
+    </>
+  );
+}
 
 /** Little half-length cartoon of me: breathes, blinks, looks at the cursor, waves when poked. */
 function Character({ signal, onPoke }: { signal: number; onPoke: () => void }) {
@@ -114,108 +139,127 @@ function Character({ signal, onPoke }: { signal: number; onPoke: () => void }) {
       ref={root}
       position={[0, -0.1, 0]}
       onClick={onPoke}
-      onPointerOver={() => (document.body.style.cursor = "pointer")}
-      onPointerOut={() => (document.body.style.cursor = "")}
+      onPointerOver={() => setCursor("pointer")}
+      onPointerOut={() => setCursor("")}
     >
-      {/* body (a dark kurta) */}
-      <mesh ref={body} position={[0, -0.62, 0]} scale={[1.12, 1, 0.8]}>
+      {/* chubby body in a dark navy kurta */}
+      <mesh ref={body} position={[0, -0.62, 0]} scale={[1.18, 1, 0.86]}>
         <capsuleGeometry args={[0.46, 0.5, 10, 28]} />
         <meshStandardMaterial color={KURTA} roughness={0.75} />
       </mesh>
-      {[0, 1, 2].map((i) => (
-        <mesh key={i} position={[0, -0.36 - i * 0.15, 0.378]}>
-          <sphereGeometry args={[0.03, 16, 16]} />
-          <meshStandardMaterial color={BUTTON} roughness={0.4} />
+      {/* placket + buttons */}
+      <mesh position={[0, -0.3, 0.4]}>
+        <boxGeometry args={[0.07, 0.55, 0.02]} />
+        <meshStandardMaterial color="#1d1b2b" roughness={0.8} />
+      </mesh>
+      {[0, 1].map((i) => (
+        <mesh key={i} position={[0, -0.14 - i * 0.16, 0.415]}>
+          <sphereGeometry args={[0.028, 16, 16]} />
+          <meshStandardMaterial color="#3a384d" roughness={0.4} />
         </mesh>
       ))}
-
-      {/* neck */}
+      {/* mandarin collar + neck */}
       <mesh position={[0, -0.04, 0]}>
-        <cylinderGeometry args={[0.14, 0.16, 0.24, 24]} />
+        <cylinderGeometry args={[0.13, 0.15, 0.2, 24]} />
         <meshStandardMaterial color={SKIN} roughness={0.8} />
       </mesh>
+      <mesh position={[0, -0.1, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[1, 0.9, 1]}>
+        <torusGeometry args={[0.2, 0.06, 14, 32]} />
+        <meshStandardMaterial color={KURTA} roughness={0.8} />
+      </mesh>
 
-      {/* arms: pivot at the shoulder, hang down */}
-      <group ref={armR} position={[0.58, -0.36, 0]}>
-        <mesh position={[0, -0.3, 0]}>
-          <capsuleGeometry args={[0.105, 0.42, 8, 16]} />
-          <meshStandardMaterial color={KURTA} roughness={0.75} />
-        </mesh>
-        <mesh position={[0, -0.66, 0]}>
-          <sphereGeometry args={[0.11, 24, 24]} />
-          <meshStandardMaterial color={SKIN} roughness={0.8} />
-        </mesh>
+      {/* arms pivot at the shoulder */}
+      <group ref={armR} position={[0.64, -0.34, 0]}>
+        <Sleeve />
       </group>
-      <group ref={armL} position={[-0.58, -0.36, 0]}>
-        <mesh position={[0, -0.3, 0]}>
-          <capsuleGeometry args={[0.105, 0.42, 8, 16]} />
-          <meshStandardMaterial color={KURTA} roughness={0.75} />
-        </mesh>
-        <mesh position={[0, -0.66, 0]}>
-          <sphereGeometry args={[0.11, 24, 24]} />
-          <meshStandardMaterial color={SKIN} roughness={0.8} />
-        </mesh>
+      <group ref={armL} position={[-0.64, -0.34, 0]}>
+        <Sleeve />
       </group>
 
-      {/* head */}
-      <group ref={head} position={[0, 0.5, 0]}>
-        <mesh scale={[1, 1.06, 0.98]}>
-          <sphereGeometry args={[0.5, 48, 48]} />
-          <meshStandardMaterial color={SKIN} roughness={0.8} />
+      {/* head: big and round */}
+      <group ref={head} position={[0, 0.52, 0]}>
+        <mesh scale={[1.06, 1, 0.98]}>
+          <sphereGeometry args={[0.56, 56, 56]} />
+          <meshStandardMaterial color={SKIN} roughness={0.7} />
         </mesh>
-        {/* hair: a cap tilted back so the forehead shows, plus a small front tuft */}
-        <mesh position={[0, 0.05, -0.03]} rotation={[-0.32, 0, 0]}>
-          <sphereGeometry args={[0.525, 48, 32, 0, Math.PI * 2, 0, Math.PI * 0.55]} />
-          <meshStandardMaterial color={HAIR} roughness={0.9} />
+        {/* hair: cap pushed back, side-swept quiff on top */}
+        <mesh position={[0, 0.07, -0.05]} rotation={[-0.3, 0, 0]} scale={[1.05, 1, 1]}>
+          <sphereGeometry args={[0.585, 48, 32, 0, Math.PI * 2, 0, Math.PI * 0.5]} />
+          <meshStandardMaterial color={HAIR} roughness={0.55} />
         </mesh>
-        <mesh position={[0.02, 0.5, 0.2]} scale={[1.5, 0.7, 1]}>
-          <sphereGeometry args={[0.2, 24, 24]} />
-          <meshStandardMaterial color={HAIR} roughness={0.9} />
+        <mesh
+          position={[-0.08, 0.5, 0.22]}
+          rotation={[0, 0, 0.35]}
+          scale={[1.7, 0.75, 1]}
+        >
+          <sphereGeometry args={[0.22, 28, 28]} />
+          <meshStandardMaterial color={HAIR} roughness={0.55} />
+        </mesh>
+        <mesh position={[0.2, 0.46, 0.18]} rotation={[0, 0, -0.3]} scale={[1.3, 0.7, 1]}>
+          <sphereGeometry args={[0.17, 24, 24]} />
+          <meshStandardMaterial color={HAIR} roughness={0.55} />
         </mesh>
         {/* ears */}
         {[-1, 1].map((s) => (
-          <mesh key={s} position={[s * 0.5, -0.02, 0]} scale={[0.6, 1, 0.8]}>
-            <sphereGeometry args={[0.1, 16, 16]} />
-            <meshStandardMaterial color={SKIN} roughness={0.8} />
+          <mesh key={s} position={[s * 0.58, -0.04, 0]} scale={[0.55, 1, 0.8]}>
+            <sphereGeometry args={[0.11, 18, 18]} />
+            <meshStandardMaterial color={SKIN} roughness={0.7} />
           </mesh>
         ))}
-        {/* eyes (blink by squashing the group), brows, cheeks, nose, smile */}
-        <group ref={eyes} position={[0, 0.03, 0]}>
+        {/* big cartoon eyes (blink by squashing the group) */}
+        <group ref={eyes} position={[0, 0.0, 0]}>
           {[-1, 1].map((s) => (
-            <mesh key={s} position={[s * 0.18, 0, 0.455]}>
-              <sphereGeometry args={[0.058, 20, 20]} />
-              <meshStandardMaterial color={EYE} roughness={0.3} />
-            </mesh>
+            <group key={s} position={[s * 0.2, 0, 0.5]}>
+              <mesh scale={[1, 1.08, 0.5]}>
+                <sphereGeometry args={[0.09, 24, 24]} />
+                <meshStandardMaterial color="#fbf7f0" roughness={0.3} />
+              </mesh>
+              <mesh position={[s * 0.004, -0.004, 0.035]} scale={[1, 1, 0.5]}>
+                <sphereGeometry args={[0.062, 24, 24]} />
+                <meshStandardMaterial color={IRIS} roughness={0.3} />
+              </mesh>
+              <mesh position={[s * 0.004, -0.004, 0.056]}>
+                <sphereGeometry args={[0.033, 16, 16]} />
+                <meshStandardMaterial color={EYE} roughness={0.2} />
+              </mesh>
+              <mesh position={[0.02, 0.025, 0.07]}>
+                <sphereGeometry args={[0.014, 12, 12]} />
+                <meshBasicMaterial color="#ffffff" />
+              </mesh>
+            </group>
           ))}
         </group>
+        {/* thick brows */}
         {[-1, 1].map((s) => (
           <mesh
             key={s}
-            position={[s * 0.18, 0.15, 0.45]}
-            rotation={[0, 0, Math.PI / 2 + s * 0.12]}
+            position={[s * 0.2, 0.16, 0.5]}
+            rotation={[0, 0, Math.PI / 2 - s * 0.14]}
           >
-            <capsuleGeometry args={[0.014, 0.1, 6, 12]} />
-            <meshStandardMaterial color={HAIR} roughness={0.9} />
+            <capsuleGeometry args={[0.022, 0.12, 6, 12]} />
+            <meshStandardMaterial color={HAIR} roughness={0.6} />
           </mesh>
         ))}
+        {/* rosy cheeks */}
         {[-1, 1].map((s) => (
-          <mesh key={s} position={[s * 0.3, -0.1, 0.39]} scale={[1, 0.6, 0.3]}>
-            <sphereGeometry args={[0.07, 16, 16]} />
+          <mesh key={s} position={[s * 0.34, -0.14, 0.4]} scale={[1, 0.65, 0.3]}>
+            <sphereGeometry args={[0.09, 16, 16]} />
             <meshStandardMaterial
               color={BLUSH}
               roughness={0.9}
               transparent
-              opacity={0.55}
+              opacity={0.5}
             />
           </mesh>
         ))}
-        <mesh position={[0, -0.04, 0.49]}>
-          <sphereGeometry args={[0.045, 16, 16]} />
-          <meshStandardMaterial color={SKIN} roughness={0.8} />
+        <mesh position={[0, -0.08, 0.545]}>
+          <sphereGeometry args={[0.05, 16, 16]} />
+          <meshStandardMaterial color={SKIN} roughness={0.7} />
         </mesh>
-        <mesh position={[0, -0.12, 0.472]} rotation={[0, 0, Math.PI]}>
-          <torusGeometry args={[0.1, 0.014, 10, 32, Math.PI]} />
-          <meshStandardMaterial color={EYE} roughness={0.5} />
+        {/* small, slightly lopsided smile */}
+        <mesh position={[0.015, -0.18, 0.51]} rotation={[0, 0, Math.PI + 0.08]}>
+          <torusGeometry args={[0.085, 0.013, 10, 32, Math.PI * 0.8]} />
+          <meshStandardMaterial color="#7a3b2e" roughness={0.5} />
         </mesh>
       </group>
     </group>
