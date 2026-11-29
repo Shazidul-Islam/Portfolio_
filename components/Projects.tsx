@@ -16,7 +16,10 @@ export default function Projects() {
   const p = projects.find((x) => x.slug === slug) ?? projects[0];
 
   return (
-    <section id="projects" className="mx-auto max-w-[1500px] px-5 py-20 sm:px-8 lg:px-14">
+    <section
+      id="projects"
+      className="mx-auto max-w-[1760px] px-5 py-20 sm:px-8 lg:px-14 2xl:px-20"
+    >
       <SectionHeading
         index="02"
         label="projects"

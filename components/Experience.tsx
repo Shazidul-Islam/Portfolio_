@@ -1,7 +1,7 @@
 import { Plus } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
-import { education } from "@/data/education";
+import Education from "./Education";
 import { experience, type TimelineItem } from "@/data/experience";
 
 /** Editorial ledger: one row per entry, details fold open on click (native <details>, no JS needed). */
@@ -62,7 +62,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="mx-auto max-w-[1500px] px-5 py-20 sm:px-8 lg:px-14"
+      className="mx-auto max-w-[1760px] px-5 py-20 sm:px-8 lg:px-14 2xl:px-20"
     >
       <SectionHeading
         index="04"
@@ -72,7 +72,7 @@ export default function Experience() {
       />
       <Reveal className="space-y-12">
         <Ledger label="experience & leadership" items={experience} openFirst />
-        <Ledger label="education" items={education} />
+        <Education />
       </Reveal>
     </section>
   );

@@ -19,7 +19,10 @@ export default function Skills() {
   const hits = usedIn(picked);
 
   return (
-    <section id="skills" className="mx-auto max-w-[1500px] px-5 py-20 sm:px-8 lg:px-14">
+    <section
+      id="skills"
+      className="mx-auto max-w-[1760px] px-5 py-20 sm:px-8 lg:px-14 2xl:px-20"
+    >
       <SectionHeading
         index="03"
         label="skills"

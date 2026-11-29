@@ -3,6 +3,8 @@ export interface TimelineItem {
   org: string;
   period?: string;
   points?: string[];
+  /** Education only: the headline number shown on its card. */
+  score?: { value: string; outOf: string };
 }
 
 export const experience: TimelineItem[] = [
@@ -34,6 +36,8 @@ export const experience: TimelineItem[] = [
   {
     title: "Section Representative",
     org: "BAFSK Photography Club",
-    points: ["Represented my section and helped coordinate between members and organizers."],
+    points: [
+      "Represented my section and helped coordinate between members and organizers.",
+    ],
   },
 ];

@@ -15,7 +15,7 @@ const rise = (delay: number) => ({
 export default function Hero() {
   return (
     <section id="top">
-      <div className="mx-auto grid max-w-[1500px] grid-cols-1 items-end gap-12 px-5 pt-10 pb-14 sm:px-8 sm:pt-16 lg:grid-cols-12 lg:px-14 lg:pb-20">
+      <div className="mx-auto grid max-w-[1760px] grid-cols-1 items-end gap-12 px-5 pt-10 pb-14 sm:px-8 sm:pt-16 lg:grid-cols-12 lg:px-14 lg:pb-20 2xl:px-20">
         <div className="lg:col-span-7">
           <motion.div
             {...rise(0)}

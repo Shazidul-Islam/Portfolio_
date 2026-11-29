@@ -5,7 +5,10 @@ import { site } from "@/data/site";
 
 export default function About() {
   return (
-    <section id="about" className="mx-auto max-w-[1500px] px-5 py-20 sm:px-8 lg:px-14">
+    <section
+      id="about"
+      className="mx-auto max-w-[1760px] px-5 py-20 sm:px-8 lg:px-14 2xl:px-20"
+    >
       <SectionHeading index="01" label="about" title="The short version" />
 
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">

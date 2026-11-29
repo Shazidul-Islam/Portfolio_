@@ -71,7 +71,7 @@ export default function Navbar() {
     >
       <nav
         aria-label="Main"
-        className="mx-auto flex h-16 max-w-[1500px] items-center justify-between px-5 sm:px-8 lg:px-14"
+        className="mx-auto flex h-16 max-w-[1760px] items-center justify-between px-5 sm:px-8 lg:px-14 2xl:px-20"
       >
         <Link
           href="/"
@@ -132,7 +132,7 @@ export default function Navbar() {
             transition={{ duration: 0.25 }}
             className="border-line overflow-hidden border-t md:hidden"
           >
-            <ul className="mx-auto flex max-w-[1500px] flex-col px-5 py-3 sm:px-8 lg:px-14">
+            <ul className="mx-auto flex max-w-[1760px] flex-col px-5 py-3 sm:px-8 lg:px-14 2xl:px-20">
               {links.map((l) => (
                 <li key={l.id}>
                   <Link
