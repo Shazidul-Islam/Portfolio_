@@ -1,23 +1,22 @@
-export interface EducationItem {
-  degree: string;
-  institution: string;
-  period: string;
-}
+import type { TimelineItem } from "./experience";
 
-export const education: EducationItem[] = [
+export const education: TimelineItem[] = [
   {
-    degree: "BSc in Computer Science & Engineering",
-    institution: "American International University-Bangladesh (AIUB)",
-    period: "2023 – Present",
+    title: "BSc in Computer Science & Engineering",
+    org: "American International University-Bangladesh",
+    period: "2023 - Present",
+    points: ["CGPA 3.83 / 4.00", "Dean's List Award (3 times) for academic excellence"],
   },
   {
-    degree: "HSC",
-    institution: "Baf Shaheen College Kurmitola",
-    period: "2020 – 2022",
+    title: "Higher Secondary Certificate (HSC)",
+    org: "BAF Shaheen College Kurmitola",
+    period: "2022",
+    points: ["GPA 5.00 / 5.00"],
   },
   {
-    degree: "SSC",
-    institution: "Monipur Uccha Biddalaya and College",
-    period: "2019 – 2020",
+    title: "Secondary School Certificate (SSC)",
+    org: "Monipur Uccha Biddalaya and College",
+    period: "2020",
+    points: ["GPA 5.00 / 5.00"],
   },
 ];

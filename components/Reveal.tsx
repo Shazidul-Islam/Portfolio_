@@ -1,36 +1,26 @@
 "use client";
 
-import { m, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { motion } from "framer-motion";
 
-/**
- * Fades and lifts its children into view once.
- * With reduced motion the change is instant (duration 0) instead of animated.
- */
-export function Reveal({
+/** Fades and slides its children up the first time they scroll into view. */
+export default function Reveal({
   children,
-  className,
   delay = 0,
+  className,
 }: {
-  children: ReactNode;
-  className?: string;
+  children: React.ReactNode;
   delay?: number;
+  className?: string;
 }) {
-  const reduceMotion = useReducedMotion();
-
   return (
-    <m.div
+    <motion.div
       className={className}
-      initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{
-        duration: reduceMotion ? 0 : 0.45,
-        delay: reduceMotion ? 0 : delay,
-        ease: "easeOut",
-      }}
+      transition={{ duration: 0.5, delay, ease: "easeOut" }}
     >
       {children}
-    </m.div>
+    </motion.div>
   );
 }

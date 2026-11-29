@@ -1,207 +1,148 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { navItems, site } from "@/data/site";
-import { ThemeToggle } from "./ThemeToggle";
-import { SocialLinks } from "./SocialLinks";
+import ViewToggle from "./ViewToggle";
+import { site } from "@/data/site";
 
-export function Navbar() {
+const links = [
+  { id: "about", label: "About" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experience" },
+  { id: "contact", label: "Contact" },
+];
+
+export default function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
   const menuRef = useRef<HTMLDivElement>(null);
-  const toggleRef = useRef<HTMLButtonElement>(null);
-  const reduceMotion = useReducedMotion();
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
-  // Scroll spy: the last section whose top has passed the header wins.
+  // Border under the bar once the page is scrolled.
   useEffect(() => {
-    const ids = navItems.map((item) => item.id);
-
-    const update = () => {
-      let current = "";
-      for (const id of ids) {
-        const section = document.getElementById(id);
-        if (section && section.getBoundingClientRect().top <= 140) {
-          current = id;
-        }
-      }
-      setActive(current);
-    };
-
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Mobile menu: lock scroll, trap focus, close on Escape, restore focus.
+  // Scroll spy: highlight the section currently in view (home page only).
+  useEffect(() => {
+    if (!isHome) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
+      },
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
+    links.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [isHome]);
+
+  // Mobile menu: Esc closes it, focus moves in on open and back to the button on close.
   useEffect(() => {
     if (!open) return;
-
-    const menu = menuRef.current;
-    const menuButton = toggleRef.current;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const focusFirst = window.setTimeout(() => {
-      menu?.querySelector<HTMLElement>("a[href]")?.focus();
-    }, 60);
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
+    menuRef.current?.querySelector<HTMLElement>("a")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
         setOpen(false);
-        return;
-      }
-
-      if (event.key !== "Tab" || !menu) return;
-
-      const focusable = Array.from(
-        menu.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
-      );
-      if (focusable.length === 0) return;
-
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
+        buttonRef.current?.focus();
       }
     };
-
-    document.addEventListener("keydown", onKeyDown);
-
-    const desktop = window.matchMedia("(min-width: 768px)");
-    const onDesktop = (event: MediaQueryListEvent) => {
-      if (event.matches) setOpen(false);
-    };
-    desktop.addEventListener("change", onDesktop);
-
-    return () => {
-      window.clearTimeout(focusFirst);
-      document.removeEventListener("keydown", onKeyDown);
-      desktop.removeEventListener("change", onDesktop);
-      document.body.style.overflow = previousOverflow;
-      menuButton?.focus();
-    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
   return (
-    <header className="border-line bg-bg fixed inset-x-0 top-0 z-50 border-b">
-      <div className="mx-auto flex h-16 max-w-[1100px] items-center justify-between gap-4 px-5 sm:px-8">
-        <Link href="/" className="flex items-center gap-2.5 font-mono text-sm">
-          <span className="border-line bg-surface text-accent grid h-8 w-8 place-items-center rounded-md border text-xs font-medium">
-            {site.initials}
+    <header
+      className={`sticky top-0 z-50 border-b backdrop-blur transition-colors ${
+        scrolled || open ? "border-line bg-bg/85" : "border-transparent bg-bg/40"
+      }`}
+    >
+      <nav
+        aria-label="Main"
+        className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 sm:px-8"
+      >
+        <Link href="/" className="flex items-baseline gap-2" aria-label={`${site.name}, home`}>
+          <span className="display text-2xl">
+            {site.initials[0]}
+            <em>{site.initials[1]}</em>
           </span>
-          <span className="text-muted hidden sm:inline">
-            / {site.shortName.toLowerCase()}
+          <span className="hidden font-mono text-xs text-muted sm:inline">
+            <span className="page-only">/ portfolio</span>
+            <span className="source-only">~/{site.shortName.toLowerCase()}</span>
           </span>
-          <span className="sr-only"> — {site.name}, home</span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-1">
-            {navItems.map((item) => {
-              const isActive = active === item.id;
-              return (
-                <li key={item.id}>
-                  <Link
-                    href={`/#${item.id}`}
-                    aria-current={isActive ? "location" : undefined}
-                    className={`relative rounded-md px-3 py-2 font-mono text-xs transition-colors ${
-                      isActive ? "text-fg" : "text-muted hover:text-fg"
-                    }`}
-                  >
-                    {item.label}
-                    <span
-                      aria-hidden="true"
-                      className={`bg-accent absolute inset-x-3 -bottom-0.5 h-px transition-opacity ${
-                        isActive ? "opacity-100" : "opacity-0"
-                      }`}
-                    />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+        <ul className="hidden items-center gap-1 md:flex">
+          {links.map((l) => (
+            <li key={l.id}>
+              <Link
+                href={`/#${l.id}`}
+                aria-current={active === l.id ? "location" : undefined}
+                className={`rounded-md px-3 py-2 text-sm transition-colors hover:text-fg ${
+                  active === l.id ? "text-fg" : "text-muted"
+                }`}
+              >
+                {active === l.id && <span className="mr-1 font-mono text-accent">/</span>}
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle />
+          <ViewToggle />
           <button
-            ref={toggleRef}
+            ref={buttonRef}
             type="button"
-            onClick={() => setOpen((value) => !value)}
+            onClick={() => setOpen((o) => !o)}
+            aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            className="border-line text-muted hover:border-accent/50 hover:text-accent grid h-9 w-9 place-items-center rounded-lg border transition-colors md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-muted md:hidden"
           >
-            {open ? (
-              <X className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Menu className="h-4 w-4" aria-hidden="true" />
-            )}
+            {open ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
           </button>
         </div>
-      </div>
+      </nav>
 
       <AnimatePresence>
-        {open ? (
-          <m.div
+        {open && (
+          <motion.div
             id="mobile-menu"
             ref={menuRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Site navigation"
-            initial={reduceMotion ? false : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="border-line bg-bg fixed inset-x-0 top-16 z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b px-5 pt-2 pb-8 sm:px-8 md:hidden"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden border-t border-line md:hidden"
           >
-            <nav aria-label="Mobile">
-              <ul className="flex flex-col">
-                {navItems.map((item, index) => (
-                  <li key={item.id} className="border-line/70 border-b last:border-0">
-                    <Link
-                      href={`/#${item.id}`}
-                      onClick={() => setOpen(false)}
-                      aria-current={active === item.id ? "location" : undefined}
-                      className={`flex items-baseline justify-between py-4 font-mono text-sm transition-colors ${
-                        active === item.id ? "text-accent" : "text-fg hover:text-accent"
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                      <span className="text-muted text-[11px]">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div className="mt-6 flex items-center justify-between gap-4">
-              <a
-                href={`mailto:${site.email}`}
-                className="text-muted hover:text-accent font-mono text-xs transition-colors"
-              >
-                {site.email}
-              </a>
-              <SocialLinks />
-            </div>
-          </m.div>
-        ) : null}
+            <ul className="mx-auto flex max-w-[1200px] flex-col px-5 py-3 sm:px-8">
+              {links.map((l) => (
+                <li key={l.id}>
+                  <Link
+                    href={`/#${l.id}`}
+                    onClick={() => setOpen(false)}
+                    className="block rounded-md py-3 text-base text-muted hover:text-fg"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
       </AnimatePresence>
     </header>
   );
