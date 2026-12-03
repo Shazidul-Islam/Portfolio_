@@ -11,7 +11,7 @@ export default function Experience() {
       className="mx-auto max-w-[1760px] px-5 py-20 sm:px-8 lg:px-14 2xl:px-20"
     >
       <SectionHeading
-        index="04"
+        index="05"
         label="experience"
         title="Where I've worked and studied"
         intro="Read it like a git log: newest commit first. Flip to --oneline for the short version."

@@ -40,7 +40,7 @@ export default function Contact() {
       id="contact"
       className="mx-auto max-w-[1760px] px-5 py-20 sm:px-8 lg:px-14 2xl:px-20"
     >
-      <SectionHeading index="05" label="contact" title="Say hello" />
+      <SectionHeading index="06" label="contact" title="Say hello" />
 
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-6">

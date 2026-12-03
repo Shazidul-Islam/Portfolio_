@@ -24,7 +24,7 @@ export default function Skills() {
       className="mx-auto max-w-[1760px] px-5 py-20 sm:px-8 lg:px-14 2xl:px-20"
     >
       <SectionHeading
-        index="03"
+        index="04"
         label="skills"
         title="What I reach for"
         intro="No percentage bars. Pick a skill and see which project it shows up in."

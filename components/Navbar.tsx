@@ -11,6 +11,7 @@ import { site } from "@/data/site";
 const links = [
   { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
+  { id: "achievements", label: "Achievements" },
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },

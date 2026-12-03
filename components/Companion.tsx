@@ -10,6 +10,7 @@ import { projects } from "@/data/projects";
 import { skills } from "@/data/skills";
 import { experience } from "@/data/experience";
 import { education } from "@/data/education";
+import { award, paper } from "@/data/achievements";
 
 type Action = { label: string; href: string; download?: boolean; external?: boolean };
 type Answer = { text: string; actions?: Action[] };
@@ -21,6 +22,8 @@ const sectionLines: Record<string, string> = {
   top: "Hi, I'm Dipon 👋 Welcome! Scroll around, I'll tell you what's here.",
   about: `The short version: CSE at AIUB, CGPA 3.83, three-time Dean's List.`,
   projects: `${projects.length} projects here. Pick one in the list and it runs a live demo.`,
+  achievements:
+    "A paper accepted at IEEE ICCIT 2026, and Dean's List three times. Proud of these.",
   skills: "Tap any skill and it shows which projects used it.",
   experience: "Work and study in a ledger. Tap a row to open it.",
   contact: "Want to talk? I'm open to internships, and email is one click away.",
@@ -62,6 +65,14 @@ const topics: { id: string; label: string; answer: () => Answer }[] = [
         )
         .join("\n"),
       actions: [{ label: "Explore Skills", href: "/#skills" }],
+    }),
+  },
+  {
+    id: "achievements",
+    label: "Any achievements?",
+    answer: () => ({
+      text: `• ${paper.status} at ${paper.venue} (${paper.format.toLowerCase()}): ${paper.title}\n• ${award.title} x${award.count} at AIUB`,
+      actions: [{ label: "See Achievements", href: "/#achievements" }],
     }),
   },
   {
