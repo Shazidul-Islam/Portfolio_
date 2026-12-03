@@ -1,26 +1,13 @@
 import type { MetadataRoute } from "next";
-import { shippedProjects } from "@/data/projects";
 import { site } from "@/data/site";
+import { projects } from "@/data/projects";
 
-// Required for `output: "export"` — generate this file at build time.
-export const dynamic = "force-static";
+export const dynamic = "force-static"; // needed for static export
 
-/** Generated at build time into /sitemap.xml. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
+  const base = site.url.replace(/\/$/, "");
   return [
-    {
-      url: `${site.url}/`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    ...shippedProjects.map((project) => ({
-      url: `${site.url}/projects/${project.slug}/`,
-      lastModified,
-      changeFrequency: "yearly" as const,
-      priority: 0.8,
-    })),
+    { url: `${base}/` },
+    ...projects.map((p) => ({ url: `${base}/projects/${p.slug}/` })),
   ];
 }

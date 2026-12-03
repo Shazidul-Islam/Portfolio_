@@ -1,32 +1,52 @@
-/**
- * Skills are plain strings, grouped by category.
- * `learning: true` gives a group the distinct "currently learning" styling.
- */
-export interface SkillGroup {
-  title: string;
-  /** Small monospace note shown next to the group title. */
-  note?: string;
+export interface Skill {
+  name: string;
+  /** Still being learned, shown with a "learning" marker. */
   learning?: boolean;
-  skills: string[];
 }
 
-export const skillGroups: SkillGroup[] = [
+export interface SkillGroup {
+  title: string;
+  items: Skill[];
+}
+
+// From the CV. Which projects use a skill is worked out automatically
+// from each project's `tech` list in data/projects.ts.
+export const skills: SkillGroup[] = [
   {
     title: "Languages",
-    skills: ["C++", "Java", "Python"],
+    items: [
+      { name: "Java" },
+      { name: "C#" },
+      { name: "C++" },
+      { name: "Python" },
+      { name: "JavaScript" },
+      { name: "TypeScript", learning: true },
+    ],
   },
   {
-    title: "Web",
-    skills: ["HTML", "CSS"],
+    title: "Backend",
+    items: [
+      { name: "Node.js", learning: true },
+      { name: "Express.js", learning: true },
+      { name: "PostgreSQL", learning: true },
+    ],
+  },
+  {
+    title: "Frontend",
+    items: [{ name: "React" }, { name: "Next.js" }, { name: "HTML" }, { name: "CSS" }],
+  },
+  {
+    title: "Frameworks & platforms",
+    items: [{ name: ".NET" }, { name: "Java Swing" }, { name: "discord.py" }],
+  },
+  {
+    title: "Databases",
+    items: [{ name: "PostgreSQL" }, { name: "MySQL" }, { name: "Oracle" }],
   },
   {
     title: "Tools",
-    skills: ["Git", "GitHub", "VS Code", "OpenCode"],
-  },
-  {
-    title: "Currently learning",
-    note: "in progress",
-    learning: true,
-    skills: ["JavaScript", "TypeScript", "Next.js", "Tailwind CSS"],
+    items: [{ name: "Git" }, { name: "GitHub" }, { name: "VS Code" }, { name: "Vercel" }],
   },
 ];
+
+export const languages = ["Bengali", "English"];

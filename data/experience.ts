@@ -1,35 +1,43 @@
-/**
- * Experience and activities. `kind` is the small monospace tag shown in
- * the timeline (there are no dates for these roles, so keep it honest).
- */
-export interface ExperienceItem {
-  role: string;
-  organization: string;
-  kind: string;
-  /** One or two impact-focused lines. No invented metrics. */
-  description: string;
+export interface TimelineItem {
+  title: string;
+  org: string;
+  period?: string;
+  points?: string[];
+  /** Education only: the headline number shown on its card. */
+  score?: { value: string; outOf: string };
 }
 
-export const experience: ExperienceItem[] = [
+export const experience: TimelineItem[] = [
   {
-    role: "Admin",
-    organization: "College Admission Helpline",
-    kind: "volunteer",
-    description:
-      "Guide students through finding colleges and completing applications on the helpline's online page, keeping each step clear and easy to follow.",
+    title: "E-commerce Sales & Customer Support Executive",
+    org: "Elorva Perfume",
+    period: "Present",
+    points: [
+      "Manage online perfume sales and customer inquiries.",
+      "Give customers product information and help them through the purchase.",
+      "Process and enter customer orders, and keep order records up to date.",
+    ],
   },
   {
-    role: "Content Development In-charge",
-    organization: "Online Sohopathi",
-    kind: "leadership",
-    description:
-      "Led the content team for an online event, deciding what to publish and coordinating the team to deliver it.",
+    title: "In-Charge, Content & Development",
+    org: "Sohopathi (platform)",
+    period: "Previous",
+    points: [
+      "Led the platform's content and development side, including a team that organized and managed online events.",
+    ],
   },
   {
-    role: "Section Representative",
-    organization: "BAFSK Photography Club",
-    kind: "representative",
-    description:
-      "Represented my section in the club and helped coordinate activities between members and organizers.",
+    title: "Admin (Volunteer)",
+    org: "College Admission Helpline",
+    points: [
+      "Guide students through finding colleges and completing applications on the helpline's online page.",
+    ],
+  },
+  {
+    title: "Section Representative",
+    org: "BAFSK Photography Club",
+    points: [
+      "Represented my section and helped coordinate between members and organizers.",
+    ],
   },
 ];

@@ -1,119 +1,212 @@
 @import "tailwindcss";
 
-/* Class-based variants: the theme is controlled by <html class="dark|light">. */
-@custom-variant dark (&:where(.dark, .dark *));
-@custom-variant light (&:where(.light, .light *));
-
-/*
- * Design tokens.
- * Change the accent in two places only: --accent and --accent-ink.
- */
-:root {
-  color-scheme: dark;
-
-  --bg: #0b0f10;
-  --surface: #111719;
-  --surface-2: #151d1f;
-  --border: #243032;
-  --text: #e7edec;
-  --muted: #9ba9a8;
-
-  --accent: #2dd4bf;
-  --accent-ink: #06201d;
-}
-
-.light {
+/* ---------- Two views of the same site ----------
+   "page"   = cool mist paper, serif headlines, green accent
+   "source" = dark code editor, mono headlines, green accent
+   The toggle in the navbar flips <html data-view="...">. Change colors here. */
+:root,
+:root[data-view="page"] {
+  --bg: #eceff6;
+  --surface: #f8f9fd;
+  --line: #d3d9e8;
+  --fg: #12162b;
+  --muted: #566080;
+  --accent: #047857;
+  --accent-fg: #ffffff;
+  --code-key: #047857;
+  --code-str: #0e7490;
+  --code-num: #c2410c;
+  --display: var(--font-serif);
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --hero-size: clamp(3.6rem, 11vw, 10.5rem);
   color-scheme: light;
-
-  --bg: #f7f9f9;
-  --surface: #ffffff;
-  --surface-2: #f1f5f4;
-  --border: #dce4e3;
-  --text: #101817;
-  --muted: #55635f;
-
-  --accent: #0f766e;
-  --accent-ink: #ffffff;
 }
 
-/* Expose the tokens as Tailwind utilities: bg-bg, text-fg, border-line, … */
+:root[data-view="source"] {
+  --bg: #0b0d10;
+  --surface: #12151a;
+  --line: #252a31;
+  --fg: #e6e8ea;
+  --muted: #98a1ab;
+  --accent: #7ee787;
+  --accent-fg: #06220d;
+  --code-key: #79c0ff;
+  --code-str: #a5d6ff;
+  --code-num: #ffa657;
+  --display: var(--font-geist-mono), ui-monospace, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.04em;
+  --hero-size: clamp(2.4rem, 7.2vw, 5.6rem);
+  color-scheme: dark;
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-line: var(--border);
-  --color-fg: var(--text);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-jetbrains-mono);
+  --color-accent-fg: var(--accent-fg);
+  --color-code-key: var(--code-key);
+  --color-code-str: var(--code-str);
+  --color-code-num: var(--code-num);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 5rem; /* room for the sticky nav */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
 }
 
-section[id] {
-  scroll-margin-top: 5.5rem;
+/* Display headings: serif in "page", mono in "source". */
+.display {
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: 0.95;
+}
+.display em {
+  font-style: italic;
+  color: var(--accent);
+}
+:root[data-view="source"] .display em {
+  font-style: normal;
+}
+
+/* Elements that only exist in one view. */
+:root[data-view="source"] .page-only,
+:root:not([data-view="source"]) .source-only {
+  display: none !important;
 }
 
 ::selection {
-  background-color: var(--accent);
-  color: var(--accent-ink);
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+  border-radius: 6px;
 }
 
-/* Tiny dotted grid used by the hero and the project card artwork. */
-.bg-dots {
-  background-image: radial-gradient(var(--border) 1px, transparent 1px);
-  background-size: 18px 18px;
+/* Paper grain for the page view (very subtle, pure CSS). */
+.paper::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--fg) 7%, transparent) 0.6px,
+    transparent 0.6px
+  );
+  background-size: 5px 5px;
+  opacity: 0.5;
+}
+:root[data-view="source"] .paper::before {
+  opacity: 0.25;
 }
 
-@keyframes cursor-blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
+/* Blinking caret */
+@keyframes blink {
+  50% {
     opacity: 0;
   }
 }
-
-.cursor-blink {
-  animation: cursor-blink 1.1s step-end infinite;
+.caret {
+  animation: blink 1s steps(1) infinite;
 }
 
-/*
- * Respect the operating system's reduced-motion setting.
- * Framer Motion is also told about it in Reveal/TypingText.
- */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+/* The page <-> source flip: a circular wipe from the toggle button. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
   }
+}
+
+/* hero mascot: gentle bob, and a little hop when poked */
+@keyframes mascot-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes mascot-hop {
+  0% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-16px) scale(1.02);
+  }
+  70% {
+    transform: translateY(0) scale(0.99);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.mascot-float {
+  animation: mascot-bob 4s ease-in-out infinite;
+}
+.mascot-hop {
+  animation: mascot-hop 0.5s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot-float,
+  .mascot-hop {
+    animation: none;
+  }
+}
+
+/* boot intro: only revealed when the inline script sets data-intro on <html> */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+}
+html[data-intro] .intro {
+  display: flex;
+}
+html[data-intro] {
+  overflow: hidden;
+}
+.intro-leave {
+  transform: translateY(-100%);
+}
+@keyframes intro-bar {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+.intro-bar {
+  animation: intro-bar 3.2s linear forwards;
 }

@@ -1,37 +1,34 @@
-/**
- * The `01 / about` style label plus an optional heading and description.
- * `index` is passed as a string so leading zeros are preserved.
- */
-export function SectionHeading({
-  id,
+import Reveal from "./Reveal";
+
+/** Section title with the monospace numbering label, e.g. "01 / about" (or "// 01 about" in source view). */
+export default function SectionHeading({
   index,
   label,
   title,
-  description,
+  intro,
 }: {
-  id?: string;
   index: string;
   label: string;
   title: string;
-  description?: string;
+  intro?: string;
 }) {
   return (
-    <div className="mb-10 max-w-2xl sm:mb-12">
-      <p className="text-muted font-mono text-xs tracking-wider">
-        <span className="text-accent">{index}</span>
-        <span aria-hidden="true"> / </span>
-        <span className="sr-only">section: </span>
-        {label}
+    <Reveal className="mb-10 max-w-3xl">
+      <p className="text-accent font-mono text-sm">
+        <span className="page-only">
+          {index} / {label}
+        </span>
+        <span className="source-only">
+          {"// "}
+          {index} {label}
+        </span>
       </p>
-      <h2
-        id={id}
-        className="mt-3 text-2xl font-semibold tracking-tight text-balance sm:text-3xl"
-      >
+      <h2 className="display mt-3 text-5xl sm:text-6xl" style={{ lineHeight: 1 }}>
         {title}
       </h2>
-      {description ? (
-        <p className="text-muted mt-3 leading-relaxed text-pretty">{description}</p>
-      ) : null}
-    </div>
+      {intro && (
+        <p className="text-muted mt-4 max-w-xl text-base leading-relaxed">{intro}</p>
+      )}
+    </Reveal>
   );
 }

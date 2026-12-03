@@ -1,112 +1,60 @@
-/**
- * Every piece of personal information lives here.
- * Edit this file to update the site — no component changes needed.
- */
-
-export type SocialId = "github" | "linkedin" | "facebook";
-
-export interface SocialLink {
-  id: SocialId;
-  label: string;
-  href: string;
-}
+// All personal info lives here (and in the other files in /data).
+// Edit these values and the whole site updates.
 
 export const site = {
   name: "Shazidul Islam Dipon",
-  /** Used in the nav wordmark and footer. */
-  shortName: "Shazidul",
+  shortName: "Dipon",
   initials: "SD",
 
-  /**
-   * Canonical URL of the deployed site. Used by metadata, sitemap and robots.
-   * TODO: change this if you deploy to Vercel or a custom domain.
-   * For GitHub Pages keep the "/portfolio" suffix.
-   */
-  url: "https://shazidul-islam.github.io/portfolio",
+  // TODO: replace with your own tagline whenever you are ready.
+  tagline: "Learning to build backends that don't break.",
 
-  /** TODO: rewrite this tagline in your own words. */
-  tagline: "I build clean, reliable web apps and care about how they are tested.",
+  roleLine: "CSE undergraduate at AIUB, working toward backend and web development",
 
-  /**
-   * The hero line types through these one at a time.
-   * Keep each line short (roughly 55 characters or less).
-   */
-  roleLines: [
-    "CSE student at AIUB, Dhaka",
-    "learning web & software development",
-    "interested in QA, security & AI/ML",
+  // TODO: rewrite this bio in your own words.
+  bio: [
+    "I study Computer Science & Engineering at AIUB (CGPA 3.83, three-time Dean's List) and I'm building my backend skills with Node.js, Express.js and PostgreSQL, with React on the front.",
+    "Alongside my studies I work at Elorva Perfume, in online sales and customer support, so I see how real people use an online store. I'm drawn to the parts of software that must not break: security, testing and quality.",
   ],
 
-  /** Shows as a small status pill above the name. */
-  status: "open to internships",
-
-  location: "Dhaka, Bangladesh",
-  university: "American International University-Bangladesh (AIUB)",
-  universityShort: "AIUB",
+  // Shown as the open-to line in the hero and the contact section.
+  seeking: "Software / backend development internship",
+  status: "Open to internships",
 
   email: "shazidul.dipon24@gmail.com",
+  location: "Dhaka, Bangladesh",
+  university: "American International University-Bangladesh",
 
-  socials: [
-    {
-      id: "github",
-      label: "GitHub",
-      href: "https://github.com/Shazidul-Islam",
-    },
-    {
-      id: "linkedin",
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/shazidul-islam-017118203/",
-    },
-    {
-      id: "facebook",
-      label: "Facebook",
-      href: "https://www.facebook.com/shazidulislam.dipon",
-    },
-  ] satisfies SocialLink[],
+  // Put a photo at public/images/profile.jpg and set this to "/images/profile.jpg".
+  // Leave empty to show the monogram card instead.
+  photo: "/images/profile.jpg",
 
-  /**
-   * TODO: add your CV at public/CV.pdf. The button already points here,
-   * so the file is the only thing missing.
-   */
-  resumePath: "/CV.pdf",
+  resume: "/CV.pdf",
 
-  /**
-   * TODO: add a professional photo at public/images/profile.jpg and set
-   * profileImage: "/images/profile.jpg". While it is empty, the About
-   * section renders an "SD" initials card instead.
-   */
-  profileImage: "",
-
-  /**
-   * TODO: rewrite this bio in your own voice (3–4 sentences).
-   */
-  bio: "I'm a Computer Science & Engineering student at AIUB, Dhaka, moving toward web and software development. I enjoy building practical tools, like a Discord bot I created with AI-assisted coding, and I'm interested in software quality, security and AI/ML. I'm currently looking for internship opportunities where I can learn, contribute and grow.",
-
-  /** Short description used for SEO / social previews. */
-  description:
-    "Portfolio of Shazidul Islam Dipon, a Computer Science & Engineering student at AIUB in Dhaka, building web apps and learning software quality, security and AI/ML.",
-
-  /**
-   * TODO: rewrite this contact intro if you want a different tone.
-   * Shown in the Contact section.
-   */
-  contactIntro:
-    "I'm open to internship opportunities and happy to talk about web development, software quality or anything I'm learning. Send a message and I'll get back to you.",
+  links: {
+    github: "https://github.com/Shazidul-Islam",
+    linkedin: "https://www.linkedin.com/in/shazidul-islam-017118203/",
+    facebook: "https://www.facebook.com/shazidulislam.dipon",
+  },
 
   interests: ["Web Development", "Cyber Security", "Software Quality Assurance", "AI/ML"],
+  learning: ["Node.js", "Express.js", "PostgreSQL", "React"],
 
-  learning: ["JavaScript", "TypeScript", "Next.js", "Tailwind CSS"],
-};
+  // Quick facts for the "press pass" card in the About section.
+  facts: [
+    { label: "Studying", value: "BSc CSE, AIUB (2023 - present)" },
+    { label: "CGPA", value: "3.83 / 4.00" },
+    { label: "Awards", value: "Dean's List, 3 times" },
+    { label: "Based in", value: "Dhaka, Bangladesh" },
+    { label: "Speaks", value: "Bengali, English" },
+  ],
 
-export type Site = typeof site;
+  // Production URL. Used for SEO tags, sitemap and JSON-LD.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://shazidul.vercel.app",
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? "",
+} as const;
 
-/** Section links used by the navbar and footer. */
-export const navItems = [
-  { id: "about", label: "about" },
-  { id: "projects", label: "projects" },
-  { id: "skills", label: "skills" },
-  { id: "experience", label: "experience" },
-  { id: "contact", label: "contact" },
-] as const;
-
-export type NavItem = (typeof navItems)[number];
+/** Prefix a path from /public with the base path (needed on GitHub Pages). */
+export function withBase(path: string) {
+  return `${site.basePath}${path}`;
+}
