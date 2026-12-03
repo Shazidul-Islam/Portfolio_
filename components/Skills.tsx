@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
+import SkillRing from "./SkillRing";
 import { projects } from "@/data/projects";
 import { languages, skills } from "@/data/skills";
 
@@ -27,8 +28,12 @@ export default function Skills() {
         index="04"
         label="skills"
         title="What I reach for"
-        intro="No percentage bars. Pick a skill and see which project it shows up in."
+        intro="No percentage bars. Spin the ring (or tap a chip) and see which project a skill shows up in."
       />
+
+      <Reveal className="mb-10">
+        <SkillRing names={all.map((s) => s.name)} picked={picked} onPick={setPicked} />
+      </Reveal>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <Reveal className="lg:col-span-7">
