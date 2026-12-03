@@ -6,6 +6,9 @@ import "./globals.css";
 import { site } from "@/data/site";
 import Providers from "@/components/Providers";
 import Companion from "@/components/Companion";
+import Intro from "@/components/Intro";
+import CursorRing from "@/components/CursorRing";
+import Hud from "@/components/Hud";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -62,6 +65,9 @@ const personJsonLd = {
   sameAs: [site.links.github, site.links.linkedin, site.links.facebook],
 };
 
+// Show the boot intro once per session, only on the home page, never for reduced motion or deep links.
+const introScript = `(function(){try{var d=document.documentElement;if(/\\/projects\\//.test(location.pathname)||location.hash||sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.setAttribute('data-intro','')}catch(e){}})()`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -72,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: viewScript }} />
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
@@ -84,6 +91,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <Intro />
+        <CursorRing />
+        <Hud />
         <Providers>
           <Navbar />
           <main id="main" className="flex-1">

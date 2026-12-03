@@ -167,12 +167,19 @@ export default function Companion() {
     const observers: IntersectionObserver[] = [];
 
     if (pathname === "/") {
-      timers.push(
-        window.setTimeout(() => {
-          said.current.add("top");
-          say(sectionLines.top);
-        }, 1200),
-      );
+      const greet = () =>
+        timers.push(
+          window.setTimeout(() => {
+            said.current.add("top");
+            say(sectionLines.top);
+          }, 900),
+        );
+      // wait for the boot intro to finish, if it is showing
+      if (document.documentElement.hasAttribute("data-intro")) {
+        window.addEventListener("intro:done", greet, { once: true });
+      } else {
+        greet();
+      }
       const io = new IntersectionObserver(
         (entries) => {
           for (const e of entries) {
