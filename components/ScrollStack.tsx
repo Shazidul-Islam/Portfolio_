@@ -55,14 +55,61 @@ export default function ScrollStack({ children }: { children: React.ReactNode })
       onScroll();
     };
 
+    // Hash links: a layer that is stuck reports its *stuck* position, so the browser's own
+    // anchor jump would stay put. Work out where the section sits in the normal flow instead.
+    const onAnchor = (e: MouseEvent) => {
+      if (
+        e.defaultPrevented ||
+        e.button !== 0 ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        e.altKey
+      )
+        return;
+      const a = (e.target as Element | null)?.closest?.("a");
+      if (!a || (a.target && a.target !== "_self")) return;
+      const url = new URL(a.href, window.location.href);
+      if (
+        url.origin !== window.location.origin ||
+        url.pathname !== window.location.pathname
+      )
+        return;
+      if (!url.hash) return;
+      const el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      const idx = wrapEls.findIndex((w) => w && el && w.contains(el));
+      if (!el || idx < 0) return;
+
+      e.preventDefault(); // Next's <Link> sees this and leaves the jump to us
+      const go = () => {
+        let top =
+          (wrapEls[0]?.parentElement?.getBoundingClientRect().top ?? 0) + window.scrollY;
+        for (let i = 0; i < idx; i++) top += wrapEls[i]?.offsetHeight ?? 0;
+        let offset = 0;
+        for (
+          let n: HTMLElement | null = el;
+          n && n !== wrapEls[idx];
+          n = n.offsetParent as HTMLElement | null
+        )
+          offset += n.offsetTop;
+        window.scrollTo({ top: top + offset - 80, behavior: "smooth" });
+      };
+      // the mobile menu sits in the header and shifts the page as it closes: measure after it has
+      if (document.getElementById("mobile-menu")) window.setTimeout(go, 340);
+      else go();
+      history.pushState(null, "", url.hash);
+    };
+
     size();
     paint();
     const ro = new ResizeObserver(onResize);
     innerEls.forEach((el) => el && ro.observe(el));
+    document.addEventListener("click", onAnchor, true);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     return () => {
       ro.disconnect();
+      document.removeEventListener("click", onAnchor, true);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       if (raf) cancelAnimationFrame(raf);
