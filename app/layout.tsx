@@ -9,6 +9,7 @@ import Companion from "@/components/Companion";
 import Intro from "@/components/Intro";
 import CursorRing from "@/components/CursorRing";
 import Hud from "@/components/Hud";
+import PageCurtain from "@/components/PageCurtain";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -94,6 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Intro />
         <CursorRing />
         <Hud />
+        <PageCurtain />
         <Providers>
           <Navbar />
           <main id="main" className="flex-1">
