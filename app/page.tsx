@@ -1,3 +1,4 @@
+import ScrollStack from "@/components/ScrollStack";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Projects from "@/components/Projects";
@@ -9,13 +10,15 @@ import Contact from "@/components/Contact";
 export default function Home() {
   return (
     <>
-      <Hero />
-      <About />
-      <Projects />
-      <Achievements />
-      <Skills />
-      <Experience />
-      <Contact />
+      <ScrollStack>
+        <Hero />
+        <About />
+        <Projects />
+        <Achievements />
+        <Skills />
+        <Experience />
+        <Contact />
+      </ScrollStack>
     </>
   );
 }
